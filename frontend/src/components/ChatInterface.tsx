@@ -68,7 +68,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
     const userChatMessage: ChatMessage = {
       role: 'user',
       content: userMessage,
-      timestamp: new Date().toISOString(),
+      timestamp: new Date().toISOString().slice(0,-1)
     };
     setMessages(prev => [...prev, userChatMessage]);
 
@@ -100,9 +100,10 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   const formatTime = (timestamp: string) => {
-    return new Date(timestamp).toLocaleTimeString('th-TH', {
+    return new Date(timestamp + 'Z').toLocaleTimeString('th-TH', {
       hour: '2-digit',
       minute: '2-digit',
+      timeZone: 'Asia/Bangkok'
     });
   };
 
